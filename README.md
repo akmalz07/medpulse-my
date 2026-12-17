@@ -22,3 +22,15 @@ python app.py
 # Run full unit, SQL, Multi-Persona LLM & server integration tests
 python -m unittest discover -s tests -v
 ```
+
+## References, Official Sources & Methodology
+
+1. **Ministry of Health Malaysia (KKM) — Health Facts & CPRC Protocols** ([moh.gov.my](https://www.moh.gov.my/)): Tertiary hospital bed capacity, Bed Occupancy Rate (BOR), ICU utilization benchmarks, and national Crisis Preparedness & Response Centre (CPRC) escalation directives.
+2. **iDengue Malaysia (KKM & MYSA)** ([idengue.mysa.gov.my](https://idengue.mysa.gov.my/)): Weekly state-level dengue incidence surveillance and hotspot outbreak tracking across Selangor, W.P. Kuala Lumpur, Johor, Pulau Pinang, Sabah, and Sarawak.
+3. **Malaysian Meteorological Department (METMalaysia)** ([met.gov.my](https://www.met.gov.my/)): Northeast Monsoon (Nov–Jan), Southwest Monsoon, and inter-monsoon monthly rainfall and temperature profiles.
+4. **Cheong, Y. L., Burkart, K., Leitão, P. J., & Lakes, T. (2013).** *Assessing Weather Effects on Dengue Disease in Malaysia.* Int. J. Environ. Res. Public Health, 10(12), 6319–6334 ([DOI: 10.3390/ijerph10126319](https://doi.org/10.3390/ijerph10126319)) — peer-reviewed empirical basis for the 2–4 week (~1-month) lagged rainfall/temperature association with dengue surges.
+5. **Green, L. V. (2006).** *Queueing Analysis in Healthcare* (Springer) & **KKM Clinical Practice Guidelines (CPG) on Management of Dengue Infection in Adults**: Basis for non-linear ED Yellow-Zone waiting time escalation above 85% ICU/inpatient utilization and Red/Yellow/Green triage protocols.
+6. **KKM Public–Private Hospital Decanting & Extended Klinik Kesihatan Framework**: Policy basis for overflow ICU/ward outsourcing to private hospital groups (IHH, KPJ, Sunway) and after-hours primary-care diversion.
+
+> **Data & Privacy Note:** `data/malaysia_kkm_hospitals.csv` is a **calibrated synthetic benchmark dataset** modeled after official KKM hospital scales, Malaysian monsoon rainfall profiles, and peer-reviewed dengue-lag epidemiology. It contains **no real patient records (zero PII/PHI)** and is designed for healthcare operations analytics and simulation.
+
