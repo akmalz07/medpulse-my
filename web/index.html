@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedPulse MY — KKM Hospital ICU, Dengue Lag Forecast &amp; Multi-Persona AI Command</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="med-glow med-glow-1"></div>
+  <div class="med-glow med-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="med-logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="34" height="34">
+          <rect x="4" y="4" width="28" height="28" rx="8" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M8 19h5l2.5-7 4 13 2.5-6H28" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>MedPulse MY 🇲🇾</h1>
+        <p class="brand-sub">KKM Hospital ICU Load, Rainfall–Dengue Lag Analytics &amp; Multi-Persona Healthcare LLM</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Healthcare analytics modules">
+      <button class="nav-tab active" data-tab="ops" role="tab" aria-selected="true">
+        <span class="tab-dot cyan"></span>KKM ICU &amp; Dengue Lag
+      </button>
+      <button class="nav-tab" data-tab="ward" role="tab" aria-selected="false">
+        <span class="tab-dot rose"></span>Ward Surge &amp; Decanting Sim
+      </button>
+      <button class="nav-tab" data-tab="persona" role="tab" aria-selected="false">
+        <span class="tab-dot emerald"></span>Multi-Persona LLM Command
+      </button>
+      <button class="nav-tab" data-tab="sql" role="tab" aria-selected="false">
+        <span class="tab-dot violet"></span>SQL Workbench &amp; Clinical Brief
+      </button>
+    </nav>
+
+    <div class="status-pill">
+      <span class="pulse"></span>
+      <span id="header-kkm-pill">CPRC Live · Lag +1m r = 0.943</span>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <!-- ==================== TAB 1: KKM ICU & DENGUE LAG RADAR ==================== -->
+    <section id="tab-ops" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>KKM State Hospital ICU Utilization, ED Wait Times &amp; Rainfall–Dengue Lag Analytics</h2>
+          <p>Monitor <strong>HKL, Hospital Shah Alam (HSAS), HSA Johor Bahru, Hospital Pulau Pinang, HQE Sabah &amp; HUS Sarawak</strong> across 12 monsoon months. Quantify how rainfall spikes trigger dengue hospital waves <strong>3–4 weeks later</strong>.</p>
+        </div>
+        <div class="toolbar-inline">
+          <label class="control-chip">
+            <span>Month</span>
+            <select id="ops-month">
+              <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+              <option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
+              <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option>
+              <option value="10">Oct</option><option value="11">Nov</option><option value="12" selected>Dec (Monsoon Peak)</option>
+            </select>
+          </label>
+          <label class="control-chip">
+            <span>Lag Chart Hospital</span>
+            <select id="ops-hosp-select"></select>
+          </label>
+          <button id="btn-export-kkm-csv" class="btn btn-primary">Download Clinical CSV</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid-5">
+        <div class="card kpi-card">
+          <span class="kpi-label">National Avg ICU Load</span>
+          <span class="kpi-value mono rose-txt" id="kpi-icu-avg">89.8%</span>
+          <span class="small muted" id="kpi-icu-beds">270 / 300 ICU beds</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Avg ED Yellow Wait</span>
+          <span class="kpi-value mono gold-txt" id="kpi-ed-wait">144 min</span>
+          <span class="small muted" id="kpi-ed-worst">Worst: HSAS 182 min</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Monthly Dengue Cases</span>
+          <span class="kpi-value mono cyan-txt" id="kpi-dengue-sum">3,290</span>
+          <span class="small muted">Across 6 state tertiary hubs</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Code Red Hospitals</span>
+          <span class="kpi-value mono violet-txt" id="kpi-red-cnt">3 / 6</span>
+          <span class="small muted">ICU ≥ 92% saturation</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Rain → Dengue (+1m Lag)</span>
+          <span class="kpi-value mono emerald-txt" id="kpi-lag-r">r = 0.943</span>
+          <span class="small muted" id="kpi-lag-comp">vs Lag 0: r = 0.572</span>
+        </div>
+      </div>
+
+      <div class="grid-2-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Hospital ICU Occupancy (%) &amp; ED Yellow-Zone Wait (Minutes)</h3>
+              <span class="muted small">85% Warning &amp; 92% Code Red ICU thresholds · Non-linear ED queueing surge</span>
+            </div>
+          </div>
+          <canvas id="icu-bar-canvas" width="580" height="340" class="full-canvas"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>12-Month Rainfall (mm) vs. Dengue Outbreak Time-Lag Curve</h3>
+              <span class="muted small">Blue monsoon rain bars precede crimson dengue peaks by ~1 month (Aedes cycle)</span>
+            </div>
+            <span class="badge emerald mono" id="lag-hosp-badge">Lag +1m Peak</span>
+          </div>
+          <canvas id="dengue-lag-canvas" width="560" height="340" class="full-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>KKM State Hospital Operations Ledger</h3>
+          <span class="muted small">Sorted by ICU occupancy descending</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table mono">
+            <thead>
+              <tr>
+                <th>KKM Hospital</th>
+                <th>State</th>
+                <th>ICU Beds</th>
+                <th>ICU %</th>
+                <th>Ward BOR %</th>
+                <th>ED Yellow Wait</th>
+                <th>Dengue Cases</th>
+                <th>Rainfall</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ops-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WARD CAPACITY & DECANTING SIMULATOR ==================== -->
+    <section id="tab-ward" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>KKM Ward Capacity, Dengue Surge &amp; Private Decanting (IHH / KPJ) Simulator</h2>
+          <p>Stress-test Malaysian public hospitals under severe monsoon dengue waves, then balance <strong>Private ICU Decanting</strong>, <strong>Elective-to-ICU Conversion</strong>, and <strong>Klinik Kesihatan Extended-Hour Diversion</strong>.</p>
+        </div>
+        <div class="toolbar-inline">
+          <select id="ward-preset" class="control-select" aria-label="Hospital surge scenario">
+            <option value="crisis" selected>Monsoon Dengue Outbreak (+80% Dengue · +45% Rain · No Relief)</option>
+            <option value="baseline">Normal Peak Month (0% Extra Surge · Baseline)</option>
+            <option value="decant">Private Decanting Only (+80% Outbreak · 25% IHH/KPJ Outsourcing)</option>
+            <option value="integrated">Full Integrated KKM Plan (+80% Outbreak · 20% Private + 20% Surge ICU + 30% KK)</option>
+          </select>
+          <button id="btn-ask-personas" class="btn btn-primary">🏛️ Ask 5-POV Leadership LLM →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sliders-grid-5">
+          <label class="slider-field">
+            <div class="slider-label"><span>Dengue Outbreak Surge</span><strong class="mono rose-txt" id="wd-den-val">+80%</strong></div>
+            <input id="wd-den" type="range" min="0" max="120" step="5" value="80" />
+          </label>
+          <label class="slider-field">
+            <div class="slider-label"><span>Monsoon Rain Anomaly</span><strong class="mono cyan-txt" id="wd-rain-val">+45%</strong></div>
+            <input id="wd-rain" type="range" min="-20" max="80" step="5" value="45" />
+          </label>
+          <label class="slider-field">
+            <div class="slider-label"><span>Private Decanting (IHH/KPJ)</span><strong class="mono violet-txt" id="wd-dec-val">0%</strong></div>
+            <input id="wd-dec" type="range" min="0" max="35" step="5" value="0" />
+          </label>
+          <label class="slider-field">
+            <div class="slider-label"><span>Surge ICU Conversion</span><strong class="mono emerald-txt" id="wd-icu-val">0%</strong></div>
+            <input id="wd-icu" type="range" min="0" max="35" step="5" value="0" />
+          </label>
+          <label class="slider-field">
+            <div class="slider-label"><span>Klinik Kesihatan Diversion</span><strong class="mono gold-txt" id="wd-kk-val">0%</strong></div>
+            <input id="wd-kk" type="range" min="0" max="40" step="5" value="0" />
+          </label>
+        </div>
+      </div>
+
+      <div class="kpi-grid-5">
+        <div class="card kpi-card" id="wd-alert-card">
+          <span class="kpi-label">KKM Alert Level</span>
+          <span class="kpi-value mono rose-txt" id="wd-alert">CODE RED</span>
+          <span class="small muted" id="wd-alert-sub">National surge crisis</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Projected Avg ICU %</span>
+          <span class="kpi-value mono cyan-txt" id="wd-avg-icu">111.8%</span>
+          <span class="small muted" id="wd-red-hosp">6 / 6 hospitals ≥92%</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Projected ED Yellow Wait</span>
+          <span class="kpi-value mono gold-txt" id="wd-avg-wait">356 min</span>
+          <span class="small muted">Target KKM KPI: ≤60 min</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Private Decant Budget</span>
+          <span class="kpi-value mono violet-txt" id="wd-cost">RM 0.0M/mo</span>
+          <span class="small muted">IHH / KPJ / Sunway SLA</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Projected Dengue Load</span>
+          <span class="kpi-value mono emerald-txt" id="wd-den-tot">6,540</span>
+          <span class="small muted">Monthly cases across 6 hubs</span>
+        </div>
+      </div>
+
+      <div class="grid-2-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Before vs. After ICU Occupancy by KKM Hospital (%)</h3>
+              <span class="muted small">Compare baseline load (slate) vs. projected load under active surge &amp; relief levers</span>
+            </div>
+          </div>
+          <canvas id="ward-icu-canvas" width="580" height="340" class="full-canvas"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Emergency Dept (ED) Yellow-Zone Wait Time Impact (Minutes)</h3>
+              <span class="muted small">Shows non-linear wait-time relief from Klinik Kesihatan diversion &amp; ICU decanting</span>
+            </div>
+          </div>
+          <canvas id="ward-wait-canvas" width="560" height="340" class="full-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MULTI-PERSONA LLM COMMAND CENTER ==================== -->
+    <section id="tab-persona" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Multi-Persona Healthcare Command LLM (Menteri · KPK · JKN · Hospital · Swasta/Data)</h2>
+          <p>Simulate executive decision-making from <strong>5 authentic Malaysian healthcare stakeholder POVs</strong> grounded directly in live ICU saturation, ED wait times &amp; rainfall–dengue lag analytics — plus one-click policy execution!</p>
+        </div>
+        <div class="toolbar-inline">
+          <button id="btn-roundtable" class="btn btn-primary">🏛️ Convene Full 5-POV Crisis Roundtable</button>
+          <button id="btn-reset-persona" class="btn btn-ghost">Reset Chat</button>
+        </div>
+      </div>
+
+      <div class="persona-grid" id="persona-selector">
+        <button class="persona-card active" data-persona="minister">
+          <span class="p-icon">🏛️</span>
+          <strong>YB Menteri Kesihatan</strong>
+          <small>Bajet MOF · Decanting IHH/KPJ · Dasar Kabinet</small>
+        </button>
+        <button class="persona-card" data-persona="dg">
+          <span class="p-icon">🩺</span>
+          <strong>Ketua Pengarah Kesihatan (KPK)</strong>
+          <small>CPRC · SOP Klinikal · Pemindahan ICU · Wolbachia</small>
+        </button>
+        <button class="persona-card" data-persona="jkn">
+          <span class="p-icon">🗺️</span>
+          <strong>Pengarah Kesihatan Negeri (JKN)</strong>
+          <small>Triage Daerah · Klinik Kesihatan · Operasi COMBI</small>
+        </button>
+        <button class="persona-card" data-persona="hospital">
+          <span class="p-icon">🏥</span>
+          <strong>Pengarah Hospital / Ketua ED</strong>
+          <small>Tukar Katil Elektif→ICU · Fast-Track Zon Kuning</small>
+        </button>
+        <button class="persona-card" data-persona="clinical_private">
+          <span class="p-icon">📊</span>
+          <strong>Data Klinikal / Swasta &amp; Insurans</strong>
+          <small>Ramalan Hujan 14 Hari · SLA IHH/KPJ · Tuntutan</small>
+        </button>
+      </div>
+
+      <div class="agent-layout">
+        <div class="card agent-chat-card">
+          <div class="card-head">
+            <div>
+              <h3 id="active-persona-heading">POV Aktif: YB Menteri Kesihatan Malaysia</h3>
+              <span class="muted small">Grounded in live Ward Simulator numbers · Supports Bahasa Melayu &amp; English</span>
+            </div>
+            <span class="badge emerald mono" id="persona-sync-badge">Synced with Tab 2</span>
+          </div>
+
+          <div class="prompt-chips" id="persona-chips">
+            <button class="chip-btn" data-prompt="Cadangkan pelan tindakan segera bagi krisis katil ICU & denggi sekarang">🇲🇾 Cadangkan pelan tindakan segera</button>
+            <button class="chip-btn" data-prompt="Bagaimana guna korelasi hujan denggi untuk kurangkan kesesakan ED Hospital Shah Alam?">🌧️ Guna korelasi hujan–denggi HSAS</button>
+            <button class="chip-btn" data-prompt="Should KKM fund private ICU decanting with IHH & KPJ? Estimate cost vs wait relief">🏥 Private ICU decanting ROI</button>
+            <button class="chip-btn" data-prompt="Apa arahan SOP klinikal & mobilisasi doktor untuk hospital Kod Merah?">🩺 Arahan SOP &amp; mobilisasi doktor</button>
+          </div>
+
+          <div id="persona-messages" class="agent-messages"></div>
+
+          <form id="persona-form" class="agent-input-row">
+            <input
+              id="persona-input"
+              type="text"
+              placeholder="Tanya watak dipilih cth. 'Apakah bajet decanting swasta?' atau 'Cadangkan solusi kesesakan HKL & HSAS'..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Ask Persona ▶</button>
+          </form>
+        </div>
+
+        <aside class="card agent-sidebar">
+          <div class="card-head">
+            <h3>Live Context Grounding</h3>
+            <span class="badge cyan mono">Live Tools</span>
+          </div>
+          <div id="persona-live-context" class="context-box mono small"></div>
+          <div class="sidebar-divider"></div>
+          <h4>Executed Policy Directives</h4>
+          <div id="persona-action-log" class="action-log mono small">
+            <div class="muted">No directives executed yet. Click any action button inside a persona's recommendation to apply it live!</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SQL WORKBENCH & CLINICAL BRIEF ==================== -->
+    <section id="tab-sql" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>SQL Clinical Operations Workbench &amp; Healthcare Analytics Brief</h2>
+          <p>Run 6 SQLite-verified SQL queries against <code>malaysia_kkm_hospitals</code> (<code>LAG()</code> rainfall-dengue alignment, <code>GROUP BY</code> state burden, <code>CASE WHEN</code> Code Red tiers, <code>RANK() OVER</code>) or write custom <code>SELECT</code> queries.</p>
+        </div>
+        <div class="toolbar-inline">
+          <button id="btn-run-med-sql" class="btn btn-primary">▶ Run SQL Query</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Pre-Built Healthcare Operations SQL Queries (Verified in SQLite3)</h3>
+          <span class="mono small muted">Table: malaysia_kkm_hospitals</span>
+        </div>
+        <div class="sql-presets" id="med-sql-presets">
+          <button class="sql-pill active" data-q="q1">Q1: Code Red ICU &amp; ED Bottlenecks</button>
+          <button class="sql-pill" data-q="q2">Q2: Annual Hospital Dengue &amp; ICU Summary</button>
+          <button class="sql-pill" data-q="q3">Q3: HSAS Rainfall → Dengue Lag (LAG Window)</button>
+          <button class="sql-pill" data-q="q4">Q4: KKM Alert Tier Breakdown (CASE WHEN)</button>
+          <button class="sql-pill" data-q="q5">Q5: Monsoon vs Inter-Monsoon Burden (CTE)</button>
+          <button class="sql-pill" data-q="q6">Q6: Top 2 Congestion Months / Hospital (RANK)</button>
+        </div>
+        <textarea id="med-sql-editor" class="sql-editor mono" rows="6" spellcheck="false"></textarea>
+        <div class="sql-meta mono small muted" id="med-sql-meta">Returned 15 rows</div>
+        <div class="table-scroll" style="margin-top:10px">
+          <table class="data-table mono" id="med-sql-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Clinical Operations &amp; Public Health — Executive Takeaways</h3>
+          <span class="badge violet">Stanford Clinical Data STAR Insights</span>
+        </div>
+        <div class="insights-grid">
+          <div class="insight-item">
+            <h4>1. Rainfall Gives KKM a 3–4 Week Predictive Lead</h4>
+            <p>Lagged rainfall correlation jumps from <code>r = 0.572</code> (same month) to <strong><code>r = 0.943</code> (+1 month lag)</strong>, enabling pre-emptive COMBI fogging, Wolbachia targeting, and ICU surge procurement before wards saturate.</p>
+          </div>
+          <div class="insight-item">
+            <h4>2. ED Wait Times Explode Non-Linearly Above 85% ICU</h4>
+            <p>Once ICU/ward occupancy crosses 85–90% (Hospital Shah Alam &amp; HKL during monsoon), Yellow-Zone waiting surges past <strong>180–350+ minutes</strong> due to inpatient boarding access-block.</p>
+          </div>
+          <div class="insight-item">
+            <h4>3. Coordinated Multi-Tier Relief Beats Any Single Fix</h4>
+            <p>Combining <strong>20% Private Decanting (~RM 8M/mo)</strong> + <strong>20% Surge ICU conversion</strong> + <strong>30% Klinik Kesihatan extended-hour diversion</strong> brings Code Red (112% ICU, 356 min wait) safely back to Code Green (80% ICU, 58 min wait).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <span>MedPulse MY &middot; Malaysia KKM Hospital ICU, Dengue Lag Forecast &amp; Multi-Persona Healthcare Command LLM (Python, SQLite/SQL &amp; Interactive BI).</span>
+    <span class="mono">Run tests: python -m unittest discover -s tests -v</span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
